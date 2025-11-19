@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>沙鹿火鍋推薦 - 探索在地美食</title>
+    <style>
+        /* ========== CSS 變數定義 ========== */
+        :root {
+            /* 顏色變數 */
+            --primary-color: #208d9d;
+            --primary-dark: #1d7480;
+            --primary-light: #32b8c6;
+            --text-dark: #133c3b;
+            --text-light: #666666;
+            --bg-light: #fcfcf9;
+            --bg-white: #ffffff;
+            --border-color: #e0e0e0;
+            --accent-orange: #a84f2f;
+            --accent-red: #c0152f;
+            
+            /* 間距變數 */
+            --spacing-4: 4px;
+            --spacing-8: 8px;
+            --spacing-12: 12px;
+            --spacing-16: 16px;
+            --spacing-20: 20px;
+            --spacing-24: 24px;
+            --spacing-32: 32px;
+            
+            /* 字號變數 */
+            --font-size-sm: 12px;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 24px;
+            --font-size-3xl: 32px;
+            
+            /* 圓角變數 */
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            
+            /* 陰影變數 */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ========== 全域樣式 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        /* ========== 導航列 ========== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: var(--bg-white);
+            box-shadow: var(--shadow-sm);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .navbar__container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-16);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar__logo {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .navbar__nav {
+            display: flex;
+            gap: var(--spacing-20);
+            list-style: none;
+        }
+
+        .navbar__nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: var(--font-size-base);
+            transition: color 0.3s ease;
+            padding: var(--spacing-8) var(--spacing-12);
+            border-radius: var(--radius-sm);
+        }
+
+        .navbar__nav a:hover {
+            color: var(--primary-color);
+            background-color: rgba(32, 141, 157, 0.1);
+        }
+
+        /* ========== 頁面頭部 ========== */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: var(--spacing-32) var(--spacing-16);
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .header__title {
+            font-size: var(--font-size-3xl);
+            margin-bottom: var(--spacing-12);
+            font-weight: 700;
+        }
+
+        .header__subtitle {
+            font-size: var(--font-size-lg);
+            opacity: 0.95;
+            margin-bottom: var(--spacing-8);
+        }
+
+        .header__description {
+            font-size: var(--font-size-base);
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ========== 主容器 ========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-16);
+        }
+
+        /* ========== 篩選區域 ========== */
+        .filters {
+            background: var(--bg-white);
+            padding: var(--spacing-24);
+            margin: var(--spacing-32) auto;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            animation: slideUp 0.5s ease;
+        }
+
+        .filters__title {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-bottom: var(--spacing-16);
+            color: var(--text-dark);
+        }
+
+        .filters__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-12);
+        }
+
+        .filter-tag {
+            padding: var(--spacing-8) var(--spacing-16);
+            border: 2px solid var(--border-color);
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-8);
+        }
+
+        .filter-tag:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-tag.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ========== StoryMap 區域 ========== */
+        .storymap-section {
+            background: var(--bg-white);
+            padding: var(--spacing-24);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-32);
+            animation: slideUp 0.6s ease 0.1s backwards;
+        }
+
+        .storymap-section__title {
+            font-size: var(--font-size-2xl);
+            font-weight: 600;
+            margin-bottom: var(--spacing-16);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-8);
+        }
+
+        .storymap-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 66.67%;
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        .storymap-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: var(--radius-md);
+        }
+
+        /* ========== 提示資訊區 ========== */
+        .info-section {
+            background: var(--bg-white);
+            padding: var(--spacing-24);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-32);
+            animation: slideUp 0.6s ease 0.2s backwards;
+        }
+
+        .info-section__title {
+            font-size: var(--font-size-2xl);
+            font-weight: 600;
+            margin-bottom: var(--spacing-16);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-8);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-16);
+            margin-bottom: var(--spacing-24);
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, rgba(32, 141, 157, 0.1) 0%, rgba(50, 184, 198, 0.05) 100%);
+            padding: var(--spacing-16);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            background: linear-gradient(135deg, rgba(32, 141, 157, 0.15) 0%, rgba(50, 184, 198, 0.1) 100%);
+        }
+
+        .tip-card__content {
+            display: flex;
+            gap: var(--spacing-12);
+        }
+
+        .tip-card__icon {
+            font-size: var(--font-size-2xl);
+            flex-shrink: 0;
+        }
+
+        .tip-card__text {
+            font-size: var(--font-size-base);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ========== 返回頂部按鈕 ========== */
+        .scroll-to-top {
+            position: fixed;
+            bottom: var(--spacing-24);
+            right: var(--spacing-24);
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: var(--font-size-xl);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ========== 頁腳 ========== */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: var(--spacing-32) var(--spacing-16);
+            text-align: center;
+            margin-top: var(--spacing-32);
+        }
+
+        .footer__content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer__title {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-12);
+            font-weight: 600;
+        }
+
+        .footer__text {
+            font-size: var(--font-size-base);
+            opacity: 0.85;
+            line-height: 1.8;
+        }
+
+        /* ========== 動畫效果 ========== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== 響應式設計 ========== */
+        @media (max-width: 768px) {
+            .header__title {
+                font-size: var(--font-size-2xl);
+            }
+
+            .navbar__nav {
+                gap: var(--spacing-12);
+            }
+
+            .navbar__nav a {
+                font-size: var(--font-size-sm);
+                padding: var(--spacing-4) var(--spacing-8);
+            }
+
+            .filters {
+                padding: var(--spacing-16);
+            }
+
+            .filters__tags {
+                gap: var(--spacing-8);
+            }
+
+            .filter-tag {
+                padding: var(--spacing-6) var(--spacing-12);
+                font-size: var(--font-size-sm);
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .scroll-to-top {
+                width: 45px;
+                height: 45px;
+                bottom: var(--spacing-16);
+                right: var(--spacing-16);
+            }
+
+            .storymap-section,
+            .info-section,
+            .filters {
+                padding: var(--spacing-16);
+                margin: var(--spacing-16) auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: var(--spacing-20) var(--spacing-12);
+            }
+
+            .header__title {
+                font-size: var(--font-size-xl);
+            }
+
+            .header__subtitle {
+                font-size: var(--font-size-base);
+            }
+
+            .navbar__container {
+                flex-direction: column;
+                gap: var(--spacing-12);
+                padding: var(--spacing-12);
+            }
+
+            .navbar__nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 導航列 -->
+    <nav class="navbar">
+        <div class="navbar__container">
+            <a href="#" class="navbar__logo">🔥 沙鹿火鍋推薦</a>
+            <ul class="navbar__nav">
+                <li><a href="#map">地圖導覽</a></li>
+                <li><a href="#tips">訪問提示</a></li>
+                <li><a href="#footer">聯絡資訊</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 頁面頭部 -->
+    <header class="header">
+        <h1 class="header__title">🔥 沙鹿火鍋美食地圖</h1>
+        <p class="header__subtitle">探索沙鹿在地特色火鍋美食</p>
+        <p class="header__description">
+            沙鹿地處台中，是美食之鄉。無論是傳統的紅湯麻辣鍋，還是創意十足的特色火鍋，沙鹿都有豐富的選擇。本地圖精選了沙鹿地區最受歡迎的火鍋推薦，幫助你找到最適合的用餐地點。
+        </p>
+    </header>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 篩選區域 -->
+        <section class="filters">
+            <h2 class="filters__title">🏷️ 火鍋類型篩選</h2>
+            <div class="filters__tags">
+                <button class="filter-tag active" data-filter="all">
+                    <span>🔥</span> 全部
+                </button>
+                <button class="filter-tag" data-filter="premium">
+                    <span>✨</span> 高檔名店
+                </button>
+                <button class="filter-tag" data-filter="budget">
+                    <span>💰</span> 平價選擇
+                </button>
+                <button class="filter-tag" data-filter="creative">
+                    <span>🎨</span> 創意主題
+                </button>
+                <button class="filter-tag" data-filter="family">
+                    <span>👨‍👩‍👧‍👦</span> 家族聚餐
+                </button>
+            </div>
+        </section>
+
+        <!-- StoryMap 區域 -->
+        <section class="storymap-section" id="map">
+            <h2 class="storymap-section__title">📍 沙鹿火鍋店家位置</h2>
+            <div class="storymap-container">
+                <iframe src="https://uploads.knightlab.com/storymapjs/5b4b7785fea0f07a1c680dbc6aa23cec/sha-lu-huo-guo-tui-jian/index.html" frameborder="0"></iframe>
+            </div>
+        </section>
+
+        <!-- 訪問提示區域 -->
+        <section class="info-section" id="tips">
+            <h2 class="info-section__title">💡 訪問提示</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-card__content">
+                        <div class="tip-card__icon">📞</div>
+                        <div class="tip-card__text">
+                            <strong>提前預約</strong><br>
+                            建議提前預約，尤其是週末和假日，確保有位置享受美食。
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-card__content">
+                        <div class="tip-card__icon">🅿️</div>
+                        <div class="tip-card__text">
+                            <strong>停車資訊</strong><br>
+                            大多數店家提供停車位，詳情請電話確認，方便自駕前往。
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-card__content">
+                        <div class="tip-card__icon">🎁</div>
+                        <div class="tip-card__text">
+                            <strong>優惠活動</strong><br>
+                            許多店家有集點卡和優惠活動，記得詢問工作人員以獲得最大優惠。
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-card__content">
+                        <div class="tip-card__icon">🚇</div>
+                        <div class="tip-card__text">
+                            <strong>大眾運輸</strong><br>
+                            沙鹿車站附近交通便利，搭乘火車、公車都很方便。
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-card__content">
+                        <div class="tip-card__icon">🌡️</div>
+                        <div class="tip-card__text">
+                            <strong>湯底選擇</strong><br>
+                            大多數店家提供多種湯底，可根據個人口味選擇。
+                        </div>
+                    </div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-card__content">
+                        <div class="tip-card__icon">👥</div>
+                        <div class="tip-card__text">
+                            <strong>聚餐推薦</strong><br>
+                            適合朋友聚餐、家族聚集、公司團聚，熱鬧溫暖的用餐體驗。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 頁腳 -->
+    <footer class="footer" id="footer">
+        <div class="footer__content">
+            <h3 class="footer__title">🌟 沙鹿火鍋推薦指南</h3>
+            <p class="footer__text">
+                由沙鹿美食探險家製作 | 資料來源：互動式地圖 | 最後更新：2025年11月19日<br>
+                如有建議或想推薦火鍋店家，歡迎與我們聯絡！
+            </p>
+        </div>
+    </footer>
+
+    <!-- 返回頂部按鈕 -->
+    <button class="scroll-to-top" id="scrollToTopBtn" title="返回頂部">
+        ↑
+    </button>
+
+    <!-- JavaScript 互動功能 -->
+    <script>
+        // ========== 篩選標籤互動 ==========
+        const filterTags = document.querySelectorAll('.filter-tag');
+        filterTags.forEach(tag => {
+            tag.addEventListener('click', function() {
+                // 移除所有標籤的 active 類
+                filterTags.forEach(t => t.classList.remove('active'));
+                // 添加 active 類到被點擊的標籤
+                this.classList.add('active');
+                
+                // 這裡可以添加篩選邏輯
+                const filterValue = this.getAttribute('data-filter');
+                console.log('篩選類型：', filterValue);
+            });
+        });
+
+        // ========== 返回頂部按鈕 ==========
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+        // 監聽滾動事件
+        window.addEventListener('scroll', function() {
+            // 當滾動距離超過 300px 時，顯示按鈕
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('show');
+            } else {
+                scrollToTopBtn.classList.remove('show');
+            }
+        });
+
+        // 點擊按鈕回到頂部
+        scrollToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ========== 頁面載入動畫 ==========
+        window.addEventListener('load', function() {
+            document.body.style.animation = 'fadeIn 0.5s ease';
+        });
+    </script>
+</body>
+</html>
